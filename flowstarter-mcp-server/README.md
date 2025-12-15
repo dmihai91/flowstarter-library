@@ -99,6 +99,29 @@ npm install
 npm run build
 ```
 
+### Authentication Setup (Optional)
+
+The server supports optional Clerk authentication. If Clerk keys are not provided, the server runs without authentication.
+
+1. **Create a Clerk Account**: Sign up at [clerk.com](https://clerk.com)
+2. **Get API Keys**: Navigate to [Clerk Dashboard](https://dashboard.clerk.com) > API Keys
+3. **Configure Environment**:
+
+```bash
+cp .env.example .env
+# Edit .env and add your Clerk keys
+```
+
+**Environment Variables**:
+```env
+CLERK_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxxxxxx
+CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxxx
+```
+
+**Authentication Behavior**:
+- **With Clerk keys**: All tool calls require valid Clerk session token
+- **Without Clerk keys**: Server runs in public mode (no authentication)
+
 ## Usage
 
 ### With MCP Inspector (Testing)
@@ -142,8 +165,13 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 const client = new MCPClient();
 await client.connect('http://localhost:3000');
 
+// If Clerk authentication is enabled, include session token
+const sessionToken = await clerk.session.getToken();
+
 // List templates for display
-const { templates } = await client.callTool('list_templates', {});
+const { templates } = await client.callTool('list_templates', {
+  _sessionToken: sessionToken // Include if auth is enabled
+});
 
 // Display template cards
 templates.forEach(template => {
@@ -162,9 +190,13 @@ templates.forEach(template => {
 // User selects a template
 const selectedSlug = 'local-business-pro';
 
+// Get user's Clerk session token (if auth is enabled)
+const sessionToken = await clerk.session.getToken();
+
 // Get complete scaffold data
 const { scaffold } = await client.callTool('scaffold_template', {
-  slug: selectedSlug
+  slug: selectedSlug,
+  _sessionToken: sessionToken // Include if auth is enabled
 });
 
 // Create project with all files
@@ -218,6 +250,10 @@ Each template includes:
 # Install dependencies
 npm install
 
+# Set up environment (optional)
+cp .env.example .env
+# Add your Clerk keys to .env
+
 # Build
 npm run build
 
@@ -226,6 +262,38 @@ npm run dev
 
 # Test with inspector
 npm run inspect
+```
+
+## Authentication
+
+### Clerk Integration
+
+The server uses Clerk for authentication when `CLERK_SECRET_KEY` is configured.
+
+**How it works**:
+1. Platform/Editor obtains Clerk session token from authenticated user
+2. Session token is included in tool calls via `_sessionToken` parameter
+3. Server verifies token with Clerk API
+4. If valid, request is processed; if invalid, 401 error is returned
+
+**Session Token Format**:
+```typescript
+await client.callTool('list_templates', {
+  _sessionToken: 'sess_xxxxxxxxxxxxxxxxxxxxx'
+});
+```
+
+**Token Verification**:
+- Validates session is active
+- Extracts user ID and email
+- Logs authenticated requests
+
+**Error Responses**:
+```json
+{
+  "error": "Authentication required. Please provide a valid Clerk session token.",
+  "authRequired": true
+}
 ```
 
 ## Project Structure
