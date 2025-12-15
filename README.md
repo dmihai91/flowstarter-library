@@ -1,6 +1,6 @@
 # Flowstarter Templates
 
-A collection of premium, production-ready website templates built with modern web technologies. Each template features sophisticated Argon Dashboard styling, smooth animations, and is optimized for conversions.
+A collection of premium, production-ready website templates built with modern web technologies. Each template features sophisticated design, smooth animations, and is optimized for conversions.
 
 ## 🎯 Available Templates
 
@@ -29,7 +29,7 @@ A conversion-optimized template for SaaS businesses. Features comprehensive pric
 
 All templates include:
 
-- 🎨 **Premium Argon Design** - Sophisticated gradients and modern styling
+- 🎨 **Premium Design** - Sophisticated gradients and modern styling
 - 📱 **Fully Responsive** - Perfect on all devices
 - 🚀 **TanStack Start** - Modern full-stack React framework
 - ✨ **Smooth Animations** - Professional transitions and effects
@@ -43,7 +43,7 @@ All templates include:
 
 - **Framework**: TanStack Start
 - **React**: 19
-- **Styling**: Tailwind CSS with Argon color palette
+- **Styling**: Tailwind CSS with custom color palette
 - **Icons**: Lucide React
 - **TypeScript**: Full type safety
 - **Deployment**: Vercel ready
@@ -95,13 +95,13 @@ All templates support automatic variable replacement:
 
 ### Styling
 
-- Colors defined in `app/globals.css` using Argon's palette
+- Colors defined in `app/globals.css`
 - Easy gradient and color scheme modifications
-- Responsive breakpoints following Argon's system
+- Fully responsive design
 
 ## 🎨 Design System
 
-### Argon Color Palette
+### Color Palette
 - **Primary**: Blue gradients (#5e72e4 → #825ee4)
 - **Success**: Emerald tones (#2dce89)
 - **Info**: Cyan accents (#11cdef)
