@@ -206,10 +206,12 @@ scaffold.files.forEach(file => {
 
 ### Authentication
 
-The server supports optional **Clerk authentication**:
+The server **requires Clerk authentication** for all requests:
 
-- **Without Clerk keys**: Runs in public mode (no authentication)
-- **With Clerk keys**: All requests require valid session token
+- ⚠️ Server will not start without Clerk API keys configured
+- All tool calls require a valid Clerk session token
+- Returns **401 Unauthorized** if token is missing or invalid
+- Returns **403 Forbidden** if user doesn't have permissions
 
 Get Clerk API keys from [clerk.com](https://clerk.com) and configure in `.env`.
 

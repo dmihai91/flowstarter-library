@@ -63,10 +63,56 @@ export async function verifyAuth(sessionToken: string | undefined): Promise<Auth
 
 /**
  * Check if authentication is required based on environment
+ * Authentication is now ALWAYS required
  */
 export function isAuthRequired(): boolean {
+  return true;
+}
+
+/**
+ * Check if Clerk is properly configured
+ */
+export function isClerkConfigured(): boolean {
   return process.env.CLERK_SECRET_KEY !== undefined && 
          process.env.CLERK_SECRET_KEY !== '';
+}
+
+/**
+ * Check if user has permission to access templates
+ * Can be extended to check for specific roles or permissions
+ */
+export async function checkUserPermissions(userId: string): Promise<{ hasPermission: boolean; error?: string }> {
+  if (!userId) {
+    return { hasPermission: false, error: 'User ID is required' };
+  }
+
+  try {
+    // Get user from Clerk
+    const user = await clerkClient.users.getUser(userId);
+    
+    // Check if user is active
+    if (!user) {
+      return { hasPermission: false, error: 'User not found' };
+    }
+
+    // Check user metadata for permissions (if configured)
+    // You can add custom permission checks here:
+    // - Check publicMetadata.canAccessTemplates
+    // - Check organization membership
+    // - Check specific roles
+    
+    const metadata = user.publicMetadata as any;
+    if (metadata?.banned === true) {
+      return { hasPermission: false, error: 'User account is suspended' };
+    }
+
+    // By default, authenticated users have access
+    // Extend this logic based on your permission requirements
+    return { hasPermission: true };
+  } catch (error) {
+    console.error('Permission check error:', error);
+    return { hasPermission: false, error: 'Failed to verify user permissions' };
+  }
 }
 
 /**

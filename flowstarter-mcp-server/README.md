@@ -99,9 +99,9 @@ npm install
 npm run build
 ```
 
-### Authentication Setup (Optional)
+### Authentication Setup (Required)
 
-The server supports optional Clerk authentication. If Clerk keys are not provided, the server runs without authentication.
+⚠️ **Authentication is REQUIRED**. The server will not start without Clerk configuration.
 
 1. **Create a Clerk Account**: Sign up at [clerk.com](https://clerk.com)
 2. **Get API Keys**: Navigate to [Clerk Dashboard](https://dashboard.clerk.com) > API Keys
@@ -119,8 +119,10 @@ CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxxx
 ```
 
 **Authentication Behavior**:
-- **With Clerk keys**: All tool calls require valid Clerk session token
-- **Without Clerk keys**: Server runs in public mode (no authentication)
+- Server requires `CLERK_SECRET_KEY` and `CLERK_PUBLISHABLE_KEY` to start
+- All tool calls require a valid Clerk session token
+- Returns **401 Unauthorized** if token is missing or invalid
+- Returns **403 Forbidden** if user doesn't have permissions
 
 ## Usage
 
@@ -289,10 +291,31 @@ await client.callTool('list_templates', {
 - Logs authenticated requests
 
 **Error Responses**:
+
+401 Unauthorized (No token):
 ```json
 {
-  "error": "Authentication required. Please provide a valid Clerk session token.",
-  "authRequired": true
+  "error": "Unauthorized: Authentication required. Please provide a valid Clerk session token.",
+  "statusCode": 401,
+  "code": "UNAUTHORIZED"
+}
+```
+
+401 Unauthorized (Invalid token):
+```json
+{
+  "error": "Unauthorized: Invalid or expired session token.",
+  "statusCode": 401,
+  "code": "INVALID_TOKEN"
+}
+```
+
+403 Forbidden (No permissions):
+```json
+{
+  "error": "Forbidden: You do not have permission to access this resource.",
+  "statusCode": 403,
+  "code": "FORBIDDEN"
 }
 ```
 

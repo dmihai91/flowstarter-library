@@ -13,7 +13,7 @@ import { listTemplates } from './tools/list.js';
 import { getTemplateDetails, GetTemplateDetailsSchema } from './tools/details.js';
 import { scaffoldTemplate, ScaffoldTemplateSchema } from './tools/scaffold.js';
 import { searchTemplates, SearchTemplatesSchema } from './tools/search.js';
-import { verifyAuth, isAuthRequired, AuthContext } from './utils/auth.js';
+import { verifyAuth, isAuthRequired, isClerkConfigured, checkUserPermissions, AuthContext } from './utils/auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,13 +25,17 @@ async function main() {
   console.error('Starting Flowstarter MCP Server...');
   console.error(`Templates directory: ${TEMPLATES_DIR}`);
   
-  // Check if authentication is enabled
+  // Check if authentication is configured
   const authEnabled = isAuthRequired();
-  if (authEnabled) {
-    console.error('✓ Clerk authentication enabled');
-  } else {
-    console.error('⚠ Running without authentication (Clerk keys not configured)');
+  const clerkConfigured = isClerkConfigured();
+  
+  if (!clerkConfigured) {
+    console.error('❌ ERROR: Clerk authentication is required but not configured!');
+    console.error('Please set CLERK_SECRET_KEY and CLERK_PUBLISHABLE_KEY in .env');
+    process.exit(1);
   }
+  
+  console.error('✓ Clerk authentication configured and required for all requests');
 
   // Initialize template fetcher
   const fetcher = new TemplateFetcher(TEMPLATES_DIR);
@@ -112,35 +116,67 @@ async function main() {
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
 
-    // Check authentication if enabled
-    let authContext: AuthContext = {
-      userId: null,
-      sessionId: null,
-      isAuthenticated: false
-    };
-
-    if (authEnabled) {
-      // Extract session token from request metadata or arguments
-      const sessionToken = (args as any)?._sessionToken || (request as any).meta?.sessionToken;
-      authContext = await verifyAuth(sessionToken);
-
-      if (!authContext.isAuthenticated) {
-        return {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify({ 
-                error: 'Authentication required. Please provide a valid Clerk session token.',
-                authRequired: true
-              }),
-            },
-          ],
-          isError: true,
-        };
-      }
-
-      console.error(`✓ Authenticated request from user: ${authContext.userId}`);
+    // Authentication is ALWAYS required
+    // Extract session token from request metadata or arguments
+    const sessionToken = (args as any)?._sessionToken || (request as any).meta?.sessionToken;
+    
+    if (!sessionToken) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ 
+              error: 'Unauthorized: Authentication required. Please provide a valid Clerk session token.',
+              statusCode: 401,
+              code: 'UNAUTHORIZED'
+            }),
+          },
+        ],
+        isError: true,
+      };
     }
+
+    // Verify authentication
+    const authContext = await verifyAuth(sessionToken);
+
+    if (!authContext.isAuthenticated) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ 
+              error: 'Unauthorized: Invalid or expired session token.',
+              statusCode: 401,
+              code: 'INVALID_TOKEN'
+            }),
+          },
+        ],
+        isError: true,
+      };
+    }
+
+    // Check user permissions
+    const permissionCheck = await checkUserPermissions(authContext.userId!);
+    
+    if (!permissionCheck.hasPermission) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ 
+              error: `Forbidden: ${permissionCheck.error || 'You do not have permission to access this resource.'}`,
+              statusCode: 403,
+              code: 'FORBIDDEN'
+            }),
+          },
+        ],
+        isError: true,
+      };
+    }
+
+    console.error(`✓ Authenticated request from user: ${authContext.userId}`);
+    console.error(`  Email: ${authContext.user?.email}`);
+    console.error(`  Tool: ${name}`);
 
     try {
       switch (name) {
