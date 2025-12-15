@@ -1,0 +1,69 @@
+import * as path from 'path';
+import * as fs from 'fs/promises';
+import { Template } from '../types/templates.js';
+import { parseTemplate } from './template-parser.js';
+
+export class TemplateFetcher {
+  private templates: Map<string, Template> = new Map();
+  private templatesDir: string;
+
+  constructor(templatesDir: string) {
+    this.templatesDir = templatesDir;
+  }
+
+  async initialize(): Promise<void> {
+    console.log(`Scanning templates directory: ${this.templatesDir}`);
+    
+    try {
+      const entries = await fs.readdir(this.templatesDir, { withFileTypes: true });
+      
+      for (const entry of entries) {
+        if (entry.isDirectory() && entry.name.endsWith('-pro')) {
+          const templatePath = path.join(this.templatesDir, entry.name);
+          console.log(`Loading template: ${entry.name}`);
+          
+          try {
+            const template = await parseTemplate(templatePath, entry.name);
+            this.templates.set(entry.name, template);
+            console.log(`✓ Loaded ${entry.name} (${template.metadata.stats.fileCount} files, ${template.metadata.stats.totalLOC} LOC)`);
+          } catch (error) {
+            console.error(`Failed to load template ${entry.name}:`, error);
+          }
+        }
+      }
+      
+      console.log(`\nLoaded ${this.templates.size} templates successfully`);
+    } catch (error) {
+      console.error('Failed to scan templates directory:', error);
+      throw error;
+    }
+  }
+
+  getAllTemplates(): Template[] {
+    return Array.from(this.templates.values());
+  }
+
+  getTemplate(slug: string): Template | undefined {
+    return this.templates.get(slug);
+  }
+
+  searchTemplates(query: string): Template[] {
+    const lowerQuery = query.toLowerCase();
+    
+    return this.getAllTemplates().filter(template => {
+      return (
+        template.metadata.displayName.toLowerCase().includes(lowerQuery) ||
+        template.metadata.description.toLowerCase().includes(lowerQuery) ||
+        template.metadata.category.toLowerCase().includes(lowerQuery) ||
+        template.metadata.useCase.some(uc => uc.toLowerCase().includes(lowerQuery)) ||
+        template.metadata.targetAudience.toLowerCase().includes(lowerQuery)
+      );
+    });
+  }
+
+  getTemplatesByCategory(category: string): Template[] {
+    return this.getAllTemplates().filter(
+      template => template.metadata.category === category
+    );
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "flowstarter-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Flowstarter templates - exposes templates to platform and editor",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "flowstarter-mcp-server": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node build/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector build/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "flowstarter",
+    "templates"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}
