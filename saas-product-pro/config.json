@@ -1,0 +1,10 @@
+{
+  "id": "saas-product-pro",
+  "category": "saas-product",
+  "defaults": {
+    "projectDescription": "The platform that helps teams achieve more",
+    "targetUsers": "modern teams",
+    "businessGoals": "streamlining workflows and increasing productivity"
+  },
+  "hasThumbnail": true
+}

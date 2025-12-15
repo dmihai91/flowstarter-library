@@ -1,0 +1,10 @@
+{
+  "id": "local-business-pro",
+  "category": "local-business",
+  "defaults": {
+    "projectDescription": "Experience exceptional service and quality",
+    "targetUsers": "local customers",
+    "businessGoals": "serving our community with excellence"
+  },
+  "hasThumbnail": true
+}

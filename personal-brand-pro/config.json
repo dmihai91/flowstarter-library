@@ -1,0 +1,10 @@
+{
+  "id": "personal-brand-pro",
+  "category": "personal-brand",
+  "defaults": {
+    "projectDescription": "Expert solutions that drive real results",
+    "targetUsers": "professionals and entrepreneurs",
+    "businessGoals": "growing your online presence and converting visitors into customers"
+  },
+  "hasThumbnail": true
+}

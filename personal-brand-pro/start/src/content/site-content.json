@@ -1,0 +1,182 @@
+{
+  "navigation": {
+    "brand": "{{ PROJECT_NAME }}",
+    "links": [
+      { "label": "About", "href": "#about" },
+      { "label": "Services", "href": "#services" },
+      { "label": "Pricing", "href": "#pricing" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "cta": "Get Started"
+  },
+  "hero": {
+    "badge": "Trusted by 500+ professionals worldwide",
+    "title": "Transform Your Vision Into Reality",
+    "subtitle": "{{ PROJECT_DESCRIPTION }} - Expert solutions tailored for {{ TARGET_USERS }}.",
+    "primaryCta": "Get Started Today",
+    "secondaryCta": "Learn More",
+    "stats": [
+      { "value": "500+", "label": "Clients" },
+      { "value": "4.9/5", "label": "Rating" },
+      { "value": "10+", "label": "Years Experience" }
+    ]
+  },
+  "statsCards": [
+    { "icon": "BarChart3", "value": "500+", "label": "Projects Delivered", "color": "from-blue-500 to-blue-600" },
+    { "icon": "Users", "value": "250+", "label": "Happy Clients", "color": "from-emerald-400 to-emerald-500" },
+    { "icon": "Award", "value": "50+", "label": "Awards Won", "color": "from-orange-400 to-orange-500" },
+    { "icon": "Clock", "value": "10+", "label": "Years Experience", "color": "from-purple-600 to-pink-500" }
+  ],
+  "trustLogos": {
+    "title": "Trusted by leaders at"
+  },
+  "about": {
+    "badge": "About {{ PROJECT_NAME }}",
+    "title": "About {{ PROJECT_NAME }}",
+    "paragraphs": [
+      "With over 10 years of experience serving {{ TARGET_USERS }}, we've developed a proven track record of delivering exceptional results. Our mission is focused on {{ BUSINESS_GOALS }}.",
+      "We combine industry expertise with innovative strategies to help our clients not just meet, but exceed their business objectives."
+    ],
+    "certifications": [
+      "Certified Industry Experts",
+      "Data-Driven Approach",
+      "24/7 Client Support",
+      "Proven Track Record"
+    ],
+    "metrics": [
+      { "value": "200%", "label": "Average ROI Increase" },
+      { "value": "90 Days", "label": "Average Time to Results" },
+      { "value": "100%", "label": "Money-Back Guarantee" },
+      { "value": "4.9/5", "label": "Client Rating" }
+    ]
+  },
+  "services": {
+    "badge": "Our Services",
+    "title": "Comprehensive Solutions for {{ TARGET_USERS }}",
+    "subtitle": "Tailored strategies and expert execution to help you achieve {{ BUSINESS_GOALS }}",
+    "items": [
+      {
+        "icon": "Target",
+        "title": "Strategic Planning",
+        "description": "Develop comprehensive business strategies that align with your goals and drive sustainable growth."
+      },
+      {
+        "icon": "TrendingUp",
+        "title": "Growth Optimization",
+        "description": "Identify and implement growth opportunities through data-driven insights and proven methodologies."
+      },
+      {
+        "icon": "Users",
+        "title": "Team Development",
+        "description": "Build high-performing teams with leadership training and organizational development programs."
+      }
+    ],
+    "cta": "Learn More"
+  },
+  "results": {
+    "badge": "Client Success Stories",
+    "title": "Proven Results That Speak for Themselves",
+    "testimonials": [
+      {
+        "quote": "Working with this team transformed our business completely. The results exceeded all expectations and the support was outstanding.",
+        "name": "Sarah Johnson",
+        "title": "CEO, TechStart Inc"
+      }
+    ]
+  },
+  "pricing": {
+    "badge": "Pricing Plans",
+    "title": "Simple, Transparent Pricing",
+    "subtitle": "Choose the perfect plan for your needs. All plans include our satisfaction guarantee.",
+    "billingToggle": {
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "saveLabel": "Save 20%"
+    },
+    "plans": [
+      {
+        "name": "Starter",
+        "monthlyPrice": 99,
+        "annualPrice": 79,
+        "description": "Perfect for individuals and small projects",
+        "features": ["Up to 5 projects", "Basic analytics", "Email support", "1 team member"],
+        "cta": "Get Started",
+        "popular": false
+      },
+      {
+        "name": "Professional",
+        "monthlyPrice": 199,
+        "annualPrice": 159,
+        "description": "Ideal for growing businesses",
+        "features": ["Unlimited projects", "Advanced analytics", "Priority support", "5 team members", "Custom integrations"],
+        "cta": "Get Started",
+        "popular": true
+      },
+      {
+        "name": "Enterprise",
+        "monthlyPrice": 499,
+        "annualPrice": 399,
+        "description": "For large organizations",
+        "features": ["Everything in Professional", "Dedicated account manager", "Custom solutions", "Unlimited team members", "SLA guarantee"],
+        "cta": "Contact Sales",
+        "popular": false
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "Stay Ahead of the Curve",
+    "subtitle": "Subscribe to our newsletter for exclusive insights, industry trends, and actionable strategies delivered to your inbox.",
+    "placeholder": "Enter your email address",
+    "cta": "Subscribe Now",
+    "disclaimer": "Join 10,000+ professionals already subscribed. Unsubscribe anytime."
+  },
+  "faq": {
+    "badge": "Frequently Asked Questions",
+    "title": "Everything You Need to Know",
+    "items": [
+      { "question": "What results can I expect?", "answer": "Most clients see measurable outcomes within 90 days of engagement." },
+      { "question": "Do you offer custom packages?", "answer": "Yes—engagements are tailored to your goals, scope, and timeline." },
+      { "question": "How do we get started?", "answer": "Book a discovery call to align on objectives and next steps." },
+      { "question": "What industries do you serve?", "answer": "We work across SaaS, eCommerce, professional services, and more." }
+    ]
+  },
+  "contact": {
+    "title": "Ready to Transform Your Business?",
+    "subtitle": "Let's discuss how we can help you achieve {{ BUSINESS_GOALS }} and take your business to the next level.",
+    "info": {
+      "email": { "label": "Email", "value": "hello@{{ PROJECT_NAME_SLUG }}.com" },
+      "phone": { "label": "Phone", "value": "+1 (555) 123-4567" },
+      "location": { "label": "Location", "value": "San Francisco, CA" }
+    },
+    "form": {
+      "name": { "label": "Name", "placeholder": "Your name" },
+      "email": { "label": "Email", "placeholder": "your@email.com" },
+      "subject": { "label": "Subject", "placeholder": "How can we help?" },
+      "message": { "label": "Message", "placeholder": "Tell us about your project..." },
+      "cta": "Get in Touch"
+    }
+  },
+  "footer": {
+    "description": "Expert services helping {{ TARGET_USERS }} achieve sustainable growth and success.",
+    "sections": [
+      {
+        "title": "Services",
+        "links": [
+          { "label": "Strategic Planning", "href": "#services" },
+          { "label": "Growth Optimization", "href": "#services" },
+          { "label": "Team Development", "href": "#services" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "About", "href": "#about" },
+          { "label": "Services", "href": "#services" },
+          { "label": "Pricing", "href": "#pricing" },
+          { "label": "Contact", "href": "#contact" }
+        ]
+      }
+    ],
+    "copyright": "© {{ YEAR }} {{ PROJECT_NAME }}. All rights reserved."
+  }
+}
