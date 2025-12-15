@@ -214,7 +214,7 @@ scaffold.files.forEach(file => {
 });
 
 // Install dependencies
-exec('pnpm install', { cwd: projectDir });
+exec('bun install', { cwd: projectDir });
 ```
 
 ## Template Structure

@@ -20,7 +20,8 @@ const EXCLUDED_FILES = new Set([
   '.gitignore',
   'package-lock.json',
   'yarn.lock',
-  'pnpm-lock.yaml'
+  'pnpm-lock.yaml',
+  'bun.lockb'
 ]);
 
 export async function buildFileTree(

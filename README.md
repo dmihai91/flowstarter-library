@@ -59,10 +59,10 @@ cd local-business-pro
 # or cd saas-product-pro
 
 # Install dependencies
-pnpm install
+bun install
 
 # Start development server
-pnpm dev
+bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view your site.

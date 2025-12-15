@@ -47,20 +47,20 @@ This is a premium local business website template with sophisticated Argon Dashb
 ### Prerequisites
 
 - Node.js 18+
-- npm, yarn, or pnpm
+- bun (recommended) or npm
 
 ### Installation
 
 1. Install dependencies:
 
 ```bash
-pnpm install
+bun install
 ```
 
 2. Run the development server:
 
 ```bash
-pnpm dev
+bun dev
 ```
 
 3. Open [http://localhost:3000](http://localhost:3000) to view your site.
