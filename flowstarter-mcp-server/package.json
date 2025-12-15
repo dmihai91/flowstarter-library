@@ -11,7 +11,11 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node build/index.js",
-    "inspect": "npx @modelcontextprotocol/inspector build/index.js"
+    "inspect": "npx @modelcontextprotocol/inspector build/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [
     "mcp",
@@ -29,6 +33,8 @@
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
-    "typescript": "^5.7.2"
+    "@vitest/ui": "^4.0.15",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.15"
   }
 }

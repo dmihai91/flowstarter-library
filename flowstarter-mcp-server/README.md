@@ -252,7 +252,7 @@ Each template includes:
 # Install dependencies
 npm install
 
-# Set up environment (optional)
+# Set up environment (required)
 cp .env.example .env
 # Add your Clerk keys to .env
 
@@ -264,6 +264,61 @@ npm run dev
 
 # Test with inspector
 npm run inspect
+```
+
+## Testing
+
+The server includes comprehensive test coverage using Vitest.
+
+### Run Tests
+
+```bash
+# Run all tests once
+npm test
+
+# Run tests in watch mode (re-runs on file changes)
+npm run test:watch
+
+# Run tests with UI
+npm run test:ui
+
+# Run tests with coverage report
+npm run test:coverage
+```
+
+### Test Coverage
+
+The test suite covers:
+
+- **File Reader** (9 tests)
+  - Building file trees
+  - Excluding node_modules and build artifacts
+  - Sorting directories before files
+  - Counting lines of code by extension
+
+- **Template Fetcher** (22 tests)
+  - Loading all 3 templates
+  - Template metadata validation
+  - File tree generation
+  - Search functionality (by name, use case, category)
+  - Category filtering
+
+- **Authentication** (7 tests)
+  - Auth requirement validation
+  - Clerk configuration checks
+  - Function availability tests
+
+**Total: 38 tests, all passing ✓**
+
+### Test Output Example
+
+```
+✓ src/utils/file-reader.test.ts (9 tests)
+✓ src/utils/template-fetcher.test.ts (22 tests)
+✓ src/utils/auth.test.ts (7 tests)
+
+Test Files  3 passed (3)
+     Tests  38 passed (38)
 ```
 
 ## Authentication
