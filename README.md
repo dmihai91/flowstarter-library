@@ -124,6 +124,97 @@ vercel deploy
 
 Or connect your Git repository for automatic deployments on push.
 
+## 🔌 MCP Server
+
+This repository includes a **Model Context Protocol (MCP) server** that exposes templates programmatically to the Flowstarter platform and editor.
+
+### What is the MCP Server?
+
+The MCP server acts as a bridge between your application and the template repository, providing:
+- **Template Discovery**: List all available templates with metadata
+- **Template Scaffolding**: Get complete file structure and contents for project creation
+- **Search & Filter**: Find templates by keywords or use case
+- **Clerk Authentication**: Optional user authentication for secure access
+
+### How It Works
+
+```
+Platform/Editor
+      ↓
+ [MCP Client]
+      ↓
+  MCP Server ←→ Clerk Auth (optional)
+      ↓
+ [Scans & Indexes]
+      ↓
+Template Files
+```
+
+**Startup Process**:
+1. Scans all template directories (`local-business-pro`, `personal-brand-pro`, `saas-product-pro`)
+2. Extracts metadata from README.md, config.json, content.md, package.json
+3. Builds complete file tree for each template (excludes node_modules, .git)
+4. Caches metadata in memory for fast access
+5. Validates Clerk authentication if configured
+
+**Request Flow**:
+1. Client sends tool call (e.g., `list_templates`, `scaffold_template`)
+2. Server verifies Clerk session token (if auth enabled)
+3. Retrieves data from cache or reads files on-demand
+4. Returns structured JSON response
+
+### Available Tools
+
+- **`list_templates`**: Get all templates with metadata (name, description, file count, LOC)
+- **`get_template_details`**: Get comprehensive details for a specific template
+- **`scaffold_template`**: Get complete file tree + contents for editor scaffolding
+- **`search_templates`**: Search templates by keywords or category
+
+### Quick Start
+
+```bash
+cd flowstarter-mcp-server
+npm install
+npm run build
+
+# Optional: Configure Clerk authentication
+cp .env.example .env
+# Add CLERK_SECRET_KEY and CLERK_PUBLISHABLE_KEY
+
+npm start
+```
+
+### Usage Example
+
+```typescript
+// Platform lists templates
+const { templates } = await mcpClient.callTool('list_templates', {
+  _sessionToken: clerkSessionToken // if auth enabled
+});
+
+// Editor scaffolds a project
+const { scaffold } = await mcpClient.callTool('scaffold_template', {
+  slug: 'local-business-pro',
+  _sessionToken: clerkSessionToken
+});
+
+// scaffold.files contains all template files with content
+scaffold.files.forEach(file => {
+  fs.writeFileSync(file.path, file.content);
+});
+```
+
+### Authentication
+
+The server supports optional **Clerk authentication**:
+
+- **Without Clerk keys**: Runs in public mode (no authentication)
+- **With Clerk keys**: All requests require valid session token
+
+Get Clerk API keys from [clerk.com](https://clerk.com) and configure in `.env`.
+
+📖 **Full Documentation**: [flowstarter-mcp-server/README.md](./flowstarter-mcp-server/README.md)
+
 ## 📁 Project Structure
 
 ```
@@ -138,8 +229,12 @@ flowstarter-templates/
 │   └── README.md         # Template-specific docs
 ├── personal-brand-pro/
 │   └── ...               # Same structure
-└── saas-product-pro/
-    └── ...               # Same structure
+├── saas-product-pro/
+│   └── ...               # Same structure
+└── flowstarter-mcp-server/
+    ├── src/              # MCP server source
+    ├── package.json
+    └── README.md         # Server documentation
 ```
 
 ## 🤝 Contributing
