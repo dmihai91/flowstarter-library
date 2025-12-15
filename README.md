@@ -174,14 +174,14 @@ Template Files
 
 ```bash
 cd flowstarter-mcp-server
-npm install
-npm run build
+bun install
+bun run build
 
 # Optional: Configure Clerk authentication
 cp .env.example .env
 # Add CLERK_SECRET_KEY and CLERK_PUBLISHABLE_KEY
 
-npm start
+bun start
 ```
 
 ### Usage Example

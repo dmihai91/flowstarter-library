@@ -95,8 +95,8 @@ Search templates by keywords, category, or use case.
 ## Installation
 
 ```bash
-npm install
-npm run build
+bun install
+bun run build
 ```
 
 ### Authentication Setup (Required)
@@ -129,7 +129,7 @@ CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxxx
 ### With MCP Inspector (Testing)
 
 ```bash
-npm run inspect
+bun run inspect
 ```
 
 This opens the MCP Inspector UI for testing all tools interactively.
@@ -250,20 +250,20 @@ Each template includes:
 
 ```bash
 # Install dependencies
-npm install
+bun install
 
 # Set up environment (required)
 cp .env.example .env
 # Add your Clerk keys to .env
 
 # Build
-npm run build
+bun run build
 
 # Watch mode
-npm run dev
+bun run dev
 
 # Test with inspector
-npm run inspect
+bun run inspect
 ```
 
 ## Testing
@@ -274,16 +274,16 @@ The server includes comprehensive test coverage using Vitest.
 
 ```bash
 # Run all tests once
-npm test
+bun test
 
 # Run tests in watch mode (re-runs on file changes)
-npm run test:watch
+bun run test:watch
 
 # Run tests with UI
-npm run test:ui
+bun run test:ui
 
 # Run tests with coverage report
-npm run test:coverage
+bun run test:coverage
 ```
 
 ### Test Coverage
