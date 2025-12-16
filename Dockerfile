@@ -43,8 +43,6 @@ COPY saas-product-pro ../saas-product-pro
 
 # Set environment variables (override these at runtime)
 ENV NODE_ENV=production
-ENV CLERK_SECRET_KEY=""
-ENV CLERK_PUBLISHABLE_KEY=""
 ENV HTTP_PORT=3001
 ENV HTTP_HOST=0.0.0.0
 ENV CORS_ORIGIN=*
