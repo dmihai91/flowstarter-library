@@ -10,5 +10,8 @@
     "@modelcontextprotocol/sdk": "^1.25.0",
     "playwright": "^1.57.0"
   },
-  "note": "Thumbnail scripts use Node.js for Playwright compatibility. All other code uses Bun."
+  "note": "Thumbnail scripts use Node.js for Playwright compatibility. All other code uses Bun.",
+  "devDependencies": {
+    "@tanstack/router-generator": "^1.141.2"
+  }
 }

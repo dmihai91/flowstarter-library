@@ -109,8 +109,8 @@ Or connect your Git repository for automatic deployments.
 
 ## Support
 
-For questions and support, visit [Flowstarter](https://flowstarter.ai)
+For questions and support, visit [Flowstarter](https://flowstarter.app)
 
 ---
 
-Built with ❤️ using [Flowstarter](https://flowstarter.ai)
+Built with ❤️ using [Flowstarter](https://flowstarter.app)

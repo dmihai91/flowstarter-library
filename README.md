@@ -245,12 +245,12 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-These templates are provided for use with [Flowstarter](https://flowstarter.ai).
+These templates are provided for use with [Flowstarter](https://flowstarter.app).
 
 ## 🆘 Support
 
-For questions and support, visit [Flowstarter](https://flowstarter.ai)
+For questions and support, visit [Flowstarter](https://flowstarter.app)
 
 ---
 
-Built with ❤️ using [Flowstarter](https://flowstarter.ai)
+Built with ❤️ using [Flowstarter](https://flowstarter.app)

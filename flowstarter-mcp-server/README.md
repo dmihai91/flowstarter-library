@@ -460,4 +460,4 @@ MIT
 
 ## Support
 
-For questions and support, visit [Flowstarter](https://flowstarter.ai)
+For questions and support, visit [Flowstarter](https://flowstarter.app)

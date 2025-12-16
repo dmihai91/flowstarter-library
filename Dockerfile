@@ -18,6 +18,20 @@ COPY flowstarter-mcp-server/src ./src
 # Build TypeScript
 RUN bun run build
 
+# Build showcase app
+WORKDIR /showcase
+COPY templates-showcase/package*.json ./
+COPY templates-showcase/bun.lockb* ./
+RUN bun install
+COPY templates-showcase/ ./
+RUN bun run build
+
+# Back to app directory
+WORKDIR /app
+
+# Copy built showcase to public directory
+RUN mkdir -p public && cp -r /showcase/.output/public/* public/
+
 # Remove dev dependencies and source files to reduce image size
 RUN bun install --production && rm -rf src tsconfig.json
 

@@ -37,6 +37,12 @@ export async function startHttpServer(server: McpServer) {
     }
   });
 
+  // Serve static files from public directory (showcase app)
+  const publicDir = path.join(__dirname, '../public');
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+  }
+
   // Health check endpoint
   app.get('/health', (req, res) => {
     res.json({
@@ -112,12 +118,28 @@ export async function startHttpServer(server: McpServer) {
     }
   });
 
+  // SPA fallback - serve index.html for all other routes
+  app.get('*', (req, res) => {
+    // Skip API routes
+    if (req.path.startsWith('/api/') || req.path === '/mcp' || req.path === '/health') {
+      return res.status(404).json({ error: 'Not found' });
+    }
+    
+    const indexPath = path.join(publicDir, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      res.sendFile(indexPath);
+    } else {
+      res.status(404).send('Showcase app not built');
+    }
+  });
+
   // Start server
   return new Promise<void>((resolve) => {
     app.listen(Number(PORT), HOST, () => {
       console.error(`✓ HTTP server running on http://${HOST}:${PORT}`);
       console.error(`✓ MCP endpoint: http://${HOST}:${PORT}/mcp`);
       console.error(`✓ Health check: http://${HOST}:${PORT}/health`);
+      console.error(`✓ Showcase app: http://${HOST}:${PORT}/`);
       console.error(`✓ CORS origin: ${CORS_ORIGIN}`);
       resolve();
     });
