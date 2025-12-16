@@ -16,6 +16,21 @@ export interface AuthContext {
  * Verify a Clerk session token and return authentication context
  */
 export async function verifyAuth(sessionToken: string | undefined): Promise<AuthContext> {
+  // Allow bypass for local development/testing
+  if (process.env.DISABLE_AUTH === 'true') {
+    return {
+      userId: 'dev-user',
+      sessionId: 'dev-session',
+      isAuthenticated: true,
+      user: {
+        id: 'dev-user',
+        email: 'dev@local.test',
+        firstName: 'Dev',
+        lastName: 'User'
+      }
+    };
+  }
+
   if (!sessionToken) {
     return {
       userId: null,
@@ -73,6 +88,10 @@ export function isAuthRequired(): boolean {
  * Check if Clerk is properly configured
  */
 export function isClerkConfigured(): boolean {
+  // Allow bypass for local development
+  if (process.env.DISABLE_AUTH === 'true') {
+    return true;
+  }
   return process.env.CLERK_SECRET_KEY !== undefined && 
          process.env.CLERK_SECRET_KEY !== '';
 }

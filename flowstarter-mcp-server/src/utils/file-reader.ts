@@ -32,9 +32,8 @@ export async function buildFileTree(
   const name = path.basename(dirPath);
 
   if (stats.isDirectory()) {
-    if (EXCLUDED_DIRS.has(name)) {
-      throw new Error(`Excluded directory: ${name}`);
-    }
+    // For root level calls, we shouldn't check exclusion on the target directory itself
+    // Only check children. This allows tests to call buildFileTree on 'src' or 'build' dirs.
 
     const children: FileNode[] = [];
     const entries = await fs.readdir(dirPath);

@@ -124,6 +124,46 @@ CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxxx
 - Returns **401 Unauthorized** if token is missing or invalid
 - Returns **403 Forbidden** if user doesn't have permissions
 
+## Deployment
+
+### Docker Deployment (Recommended for Production)
+
+The server can be deployed as a Docker container for easy deployment to any infrastructure.
+
+**Quick Start with Docker Compose:**
+```bash
+# 1. Create environment file
+cd flowstarter-mcp-server
+cp .env.example .env
+
+# 2. Add your Clerk credentials to .env
+# 3. Build and run from repository root
+cd ..
+docker-compose up -d
+
+# 4. View logs
+docker-compose logs -f mcp-server
+```
+
+**Using Docker CLI:**
+```bash
+# Build from repository root
+cd /path/to/flowstarter-templates
+docker build -t flowstarter-mcp-server .
+
+# Run
+docker run -it --rm \
+  -e CLERK_SECRET_KEY="your_secret_key" \
+  -e CLERK_PUBLISHABLE_KEY="your_publishable_key" \
+  flowstarter-mcp-server
+```
+
+📖 **See [DOCKER.md](./DOCKER.md) for complete deployment guide including:**
+- Production deployment strategies
+- Kubernetes deployment examples
+- Cloud platform deployment (AWS, GCP, Azure)
+- Troubleshooting and best practices
+
 ## Usage
 
 ### With MCP Inspector (Testing)
@@ -408,7 +448,7 @@ flowstarter-mcp-server/
 ## Future Enhancements
 
 - [ ] HTTP/SSE transport for remote access
-- [ ] Docker container deployment
+- [x] Docker container deployment
 - [ ] Template preview images
 - [ ] Template versioning
 - [ ] Custom template support

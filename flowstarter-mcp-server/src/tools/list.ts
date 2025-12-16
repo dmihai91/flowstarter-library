@@ -1,6 +1,16 @@
 import { z } from 'zod';
+import * as path from 'path';
+import * as fs from 'fs';
+import { fileURLToPath } from 'url';
 import { TemplateFetcher } from '../utils/template-fetcher.js';
 import { TemplateListItem } from '../types/templates.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const TEMPLATES_DIR = path.resolve(__dirname, '../../../');
+
+// Get base URL for image serving
+const BASE_URL = process.env.PUBLIC_URL || 'http://localhost:3001';
 
 export const ListTemplatesSchema = z.object({});
 
@@ -9,15 +19,27 @@ export async function listTemplates(
 ): Promise<{ templates: TemplateListItem[] }> {
   const templates = fetcher.getAllTemplates();
   
-  const templateList: TemplateListItem[] = templates.map(template => ({
-    slug: template.metadata.slug,
-    displayName: template.metadata.displayName,
-    description: template.metadata.description,
-    category: template.metadata.category,
-    useCase: template.metadata.useCase,
-    fileCount: template.metadata.stats.fileCount,
-    totalLOC: template.metadata.stats.totalLOC
-  }));
+  const templateList: TemplateListItem[] = templates.map(template => {
+    const slug = template.metadata.slug;
+    const thumbnailPath = path.join(TEMPLATES_DIR, slug, 'thumbnail.png');
+    const previewPath = path.join(TEMPLATES_DIR, slug, 'preview.png');
+    
+    return {
+      slug,
+      displayName: template.metadata.displayName,
+      description: template.metadata.description,
+      category: template.metadata.category,
+      useCase: template.metadata.useCase,
+      fileCount: template.metadata.stats.fileCount,
+      totalLOC: template.metadata.stats.totalLOC,
+      thumbnailUrl: fs.existsSync(thumbnailPath) 
+        ? `${BASE_URL}/api/templates/${slug}/thumbnail` 
+        : undefined,
+      previewUrl: fs.existsSync(previewPath) 
+        ? `${BASE_URL}/api/templates/${slug}/preview` 
+        : undefined
+    };
+  });
 
   return { templates: templateList };
 }

@@ -60,6 +60,8 @@ export interface TemplateListItem {
   useCase: string[];
   fileCount: number;
   totalLOC: number;
+  thumbnailUrl?: string;
+  previewUrl?: string;
 }
 
 export interface ScaffoldData {

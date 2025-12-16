@@ -9,13 +9,14 @@ const __dirname = path.dirname(__filename);
 describe('file-reader', () => {
   describe('buildFileTree', () => {
     it('should build a file tree structure', async () => {
-      // Test with the src directory itself
-      const srcPath = path.resolve(__dirname, '..');
-      const tree = await buildFileTree(srcPath);
+      // Test with the parent directory (could be 'src' or 'build' depending on where tests run from)
+      const parentPath = path.resolve(__dirname, '..');
+      const tree = await buildFileTree(parentPath);
 
       expect(tree).toBeDefined();
       expect(tree.type).toBe('directory');
-      expect(tree.name).toBe('src');
+      // Name could be 'src' or 'build' depending on whether we're running compiled or source tests
+      expect(['src', 'build']).toContain(tree.name);
       expect(tree.children).toBeDefined();
       expect(tree.children!.length).toBeGreaterThan(0);
     });

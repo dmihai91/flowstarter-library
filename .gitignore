@@ -48,3 +48,12 @@ next-env.d.ts
 
 # OS
 .DS_Store
+
+# Generated test templates
+test-*/
+my-*-test/
+
+# Sevalla
+.trunk/
+
+docker-images/*

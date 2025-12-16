@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flowstarter-mcp-server
+    env_file:
+      - flowstarter-mcp-server/.env
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
