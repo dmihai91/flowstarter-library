@@ -29,8 +29,8 @@ RUN bun run build
 # Back to app directory
 WORKDIR /app
 
-# Copy built showcase to public directory
-RUN mkdir -p public && cp -r /showcase/.output/public/* public/
+# Copy built showcase to public directory  
+RUN mkdir -p public && cp -r /showcase/dist/client/* public/
 
 # Remove dev dependencies and source files to reduce image size
 RUN bun install --production && rm -rf src tsconfig.json
