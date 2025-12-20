@@ -5,7 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: flowstarter-mcp-server
+    container_name: flowstarter-library-mcp
+    image: flowstarter-library:latest
     env_file:
       - flowstarter-mcp-server/.env
     environment:

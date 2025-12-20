@@ -1,36 +1,86 @@
-# TanStack Start - Basic Example
+# Templates Showcase
 
-This is the basic TanStack Start example, demonstrating the fundamentals of building applications with TanStack Router and TanStack Start.
+Interactive preview application for browsing and comparing all templates in the Flowstarter Library.
 
-- [TanStack Router Docs](https://tanstack.com/router)
+## Purpose
 
-It's deployed automagically with Netlify!
+This is a **developer and stakeholder tool** that provides:
+- **Live Template Previews**: View all templates with real data and interactions
+- **Visual Comparison**: Compare designs, layouts, and features side-by-side
+- **Device Testing**: Preview templates on desktop, tablet, and mobile viewports
+- **Theme Switching**: Toggle between light and dark themes
+- **Quality Assurance**: Verify templates work correctly before deployment
 
-- [Netlify](https://netlify.com/)
+**Note**: This is NOT the Flowstarter platform itself - it's an internal tool for template development and review.
 
-## Start a new project based on this example
+## Quick Start
 
-To start a new project based on this example, run:
+1. **Build the showcase:**
+   ```bash
+   bun install
+   bun run build
+   ```
 
-```sh
-npx gitpick TanStack/router/tree/main/examples/react/start-basic start-basic
+2. **Copy to MCP server:**
+   ```bash
+   xcopy dist\* ..\flowstarter-mcp-server\public\ /E /I /Y
+   ```
+
+3. **Build templates (one-time):**
+   ```bash
+   cd ../templates/local-business-pro
+   bun install
+   bun run build
+   
+   cd ../personal-brand-pro
+   bun install
+   bun run build
+   
+   cd ../saas-product-pro
+   bun install
+   bun run build
+   ```
+
+4. **Start the MCP server:**
+   ```bash
+   cd ../flowstarter-mcp-server
+   bun start
+   ```
+
+5. **Open showcase:**
+   Visit http://localhost:3001
+
+## Features
+
+- **Live Previews**: Click any template to see a live preview
+- **Theme Switcher**: Change preview themes on the fly
+- **Device Modes**: Preview on desktop, tablet, or mobile
+- **Simple Interface**: Designed for internal use by Dorin
+
+## Architecture
+
+```
+Templates Showcase (Port 5173)
+        ↓ HTTP Requests
+    MCP Server (Port 3100)
+        ↓ Reads & Serves
+    Template Files
 ```
 
-## Getting Started
+The showcase is a React application that:
+1. **Lists templates** via `/api/templates` endpoint
+2. **Shows thumbnails** (pre-generated images)
+3. **Displays live previews** by embedding built templates in iframes
+4. **Communicates** with MCP server for template metadata
 
-From your terminal:
+Templates are served from `/api/templates/:slug/live` endpoint with assets properly proxied.
 
-```sh
-pnpm install
-pnpm dev
-```
+## Relationship to Flowstarter Platform
 
-This starts your app in development mode, rebuilding assets on file changes.
+| Component | Purpose | Users |
+|-----------|---------|-------|
+| **Flowstarter Platform** | AI-powered website builder for non-technical users | Business owners, entrepreneurs |
+| **Templates Showcase** (this) | Template preview and comparison tool | Developers, designers, QA |
+| **MCP Server** | API that provides templates to both | Backend service |
 
-## Build
-
-To build the app for production:
-
-```sh
-pnpm build
-```
+The showcase helps developers verify that templates work correctly before they're made available on the Flowstarter platform.

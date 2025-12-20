@@ -1,7 +1,7 @@
 {
   "name": "flowstarter-mcp-server",
   "version": "1.0.0",
-  "description": "MCP server for Flowstarter templates - exposes templates to platform and editor",
+  "description": "MCP server for Flowstarter Library - exposes templates to the AI-powered platform",
   "type": "module",
   "main": "build/index.js",
   "bin": {

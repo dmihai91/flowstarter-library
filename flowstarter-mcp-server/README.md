@@ -148,8 +148,8 @@ docker-compose logs -f mcp-server
 **Using Docker CLI:**
 ```bash
 # Build from repository root
-cd /path/to/flowstarter-templates
-docker build -t flowstarter-mcp-server .
+cd /path/to/flowstarter-library
+docker build -t flowstarter-library .
 
 # Run
 docker run -it --rm \
@@ -181,10 +181,10 @@ Add to your Claude Desktop configuration (`~/Library/Application Support/Claude/
 ```json
 {
   "mcpServers": {
-    "flowstarter-templates": {
+    "flowstarter-library": {
       "command": "node",
       "args": [
-        "/path/to/flowstarter-templates/flowstarter-mcp-server/build/index.js"
+        "/path/to/flowstarter-library/flowstarter-mcp-server/build/index.js"
       ]
     }
   }

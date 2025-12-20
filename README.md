@@ -1,6 +1,8 @@
-# Flowstarter Templates
+# Flowstarter Library
 
-A collection of premium, production-ready website templates built with modern web technologies. Each template features sophisticated design, smooth animations, and is optimized for conversions.
+The official template library for [Flowstarter](https://flowstarter.app) - an AI-powered website builder for non-technical users.
+
+This repository contains premium, production-ready website templates built with modern web technologies. Each template features sophisticated design, smooth animations, and is optimized for conversions.
 
 ## 🎯 Available Templates
 
@@ -217,26 +219,92 @@ Get Clerk API keys from [clerk.com](https://clerk.com) and configure in `.env`.
 
 📖 **Full Documentation**: [flowstarter-mcp-server/README.md](./flowstarter-mcp-server/README.md)
 
-## 📁 Project Structure
+## 🏗️ Architecture Overview
 
 ```
-flowstarter-templates/
-├── local-business-pro/
-│   ├── app/              # Next.js app directory
-│   ├── i18n/             # Internationalization
-│   ├── public/           # Static assets
-│   ├── start/            # TanStack Start setup
-│   ├── config.json       # Template configuration
-│   ├── content.md        # Content management
-│   └── README.md         # Template-specific docs
-├── personal-brand-pro/
-│   └── ...               # Same structure
-├── saas-product-pro/
-│   └── ...               # Same structure
-└── flowstarter-mcp-server/
-    ├── src/              # MCP server source
-    ├── package.json
-    └── README.md         # Server documentation
+┌────────────────────────────────────────────────────────────┐
+│               👥 Non-Technical Users                      │
+│         (Business Owners, Entrepreneurs, etc.)            │
+└────────────────────────────┬────────────────────────────────┘
+                           │
+                           ↓ Natural Language
+                           │ ("I need a restaurant website")
+┌────────────────────────────────────────────────────────────┐
+│          🤖 Flowstarter Platform (AI-Powered)              │
+│    - Understands user requirements via AI chat           │
+│    - Suggests appropriate templates                      │
+│    - Customizes content automatically                    │
+│    - Generates complete website (no coding needed)       │
+└────────────────────────────┬────────────────────────────────┘
+                           │
+                           ↓ MCP Protocol
+┌────────────────────────────────────────────────────────────┐
+│        🔌 MCP Server (Template API - Port 3100)          │
+│  ┌──────────────┐  ┌───────────────┐  ┌────────────────┐  │
+│  │List Templates│  │Get Details   │  │Scaffold Project│  │
+│  └──────────────┘  └───────────────┘  └────────────────┘  │
+└────────────────────────────┬────────────────────────────────┘
+                           │
+                           ↓ Reads & Indexes
+┌────────────────────────────────────────────────────────────┐
+│          🎨 Website Templates (This Repo)               │
+│  ┌────────────────┐ ┌──────────────┐ ┌─────────────────┐  │
+│  │Local Business  │ │Personal Brand│ │SaaS Product Pro│  │
+│  │      Pro       │ │     Pro       │ │                 │  │
+│  └────────────────┘ └──────────────┘ └─────────────────┘  │
+└────────────────────────────────────────────────────────────┘
+                           │
+                           ↓ Builds & Displays
+┌────────────────────────────────────────────────────────────┐
+│       👁️  Template Showcase (Port 5173)                 │
+│        Live preview & comparison interface               │
+└────────────────────────────────────────────────────────────┘
+```
+
+### How It Works
+
+1. **User Interaction**: Non-technical users describe their needs to Flowstarter using natural language
+2. **AI Processing**: Flowstarter's AI understands requirements and selects the best template
+3. **Template Discovery**: MCP Server provides available templates and their metadata
+4. **Customization**: AI automatically customizes content, colors, and structure based on user input
+5. **Deployment**: Complete, production-ready website is generated and deployed
+
+**No coding knowledge required** - Users simply describe what they want, and Flowstarter handles the rest.
+
+## 📁 Repository Structure
+
+```
+flowstarter-library/
+├── templates/                    # Production-ready templates
+│   ├── local-business-pro/       # For restaurants, cafes, services
+│   │   ├── start/                # TanStack Start app
+│   │   │   ├── src/routes/       # Page routes
+│   │   │   ├── src/components/   # UI components
+│   │   │   └── src/styles/       # Global styles
+│   │   ├── public/               # Images, fonts, etc.
+│   │   ├── config.json           # Template metadata
+│   │   ├── content.md            # Customizable content
+│   │   └── package.json          # Dependencies
+│   ├── personal-brand-pro/       # For professionals, consultants
+│   └── saas-product-pro/         # For software products
+│
+├── flowstarter-mcp-server/       # MCP API server
+│   ├── src/
+│   │   ├── index.ts              # Server entry point
+│   │   ├── http-server.ts        # HTTP transport
+│   │   ├── tools/                # MCP tools (list, scaffold, etc.)
+│   │   └── types/                # TypeScript definitions
+│   └── README.md                 # Server documentation
+│
+├── templates-showcase/           # Preview interface
+│   └── src/                      # React app for live demos
+│
+├── scripts/                      # Build automation
+│   ├── build-all-templates.js    # Build all templates
+│   └── generate-template-thumbnails.js # Create preview images
+│
+├── docs/                         # Documentation
+└── Dockerfile                    # Container setup
 ```
 
 ## 🤝 Contributing

@@ -51,12 +51,15 @@ export class TemplateFetcher {
     const lowerQuery = query.toLowerCase();
     
     return this.getAllTemplates().filter(template => {
+      const meta = template.metadata;
       return (
-        template.metadata.displayName.toLowerCase().includes(lowerQuery) ||
-        template.metadata.description.toLowerCase().includes(lowerQuery) ||
-        template.metadata.category.toLowerCase().includes(lowerQuery) ||
-        template.metadata.useCase.some(uc => uc.toLowerCase().includes(lowerQuery)) ||
-        template.metadata.targetAudience.toLowerCase().includes(lowerQuery)
+        (meta.displayName?.toLowerCase() || '').includes(lowerQuery) ||
+        (meta.description?.toLowerCase() || '').includes(lowerQuery) ||
+        (meta.category?.toLowerCase() || '').includes(lowerQuery) ||
+        (Array.isArray(meta.useCase) 
+          ? meta.useCase.some(uc => uc.toLowerCase().includes(lowerQuery))
+          : (meta.useCase as any)?.toString().toLowerCase().includes(lowerQuery) || false) ||
+        (meta.targetAudience?.toLowerCase() || '').includes(lowerQuery)
       );
     });
   }

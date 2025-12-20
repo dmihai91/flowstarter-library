@@ -18,12 +18,32 @@ export async function parseTemplate(
   templatePath: string,
   templateName: string
 ): Promise<Template> {
+  // Parse defaults.md (if it exists) to populate placeholders
+  const defaultsPath = path.join(templatePath, 'defaults.md');
+  const defaults: Record<string, string> = {};
+  try {
+    const defaultsContent = await readFileContent(defaultsPath);
+    defaultsContent.split('\n').forEach(line => {
+      // Skip comments and empty lines
+      if (line.startsWith('#') || !line.trim()) return;
+      
+      const [key, ...valueParts] = line.split('=');
+      if (key && valueParts.length > 0) {
+        defaults[key.trim()] = valueParts.join('=').trim();
+      }
+    });
+  } catch (error) {
+    // Defaults file is optional
+  }
+  
   // Parse config.json
   const configPath = path.join(templatePath, 'config.json');
   let config: TemplateConfig = {};
+  
   try {
     const configContent = await readFileContent(configPath);
-    config = JSON.parse(configContent);
+    const parsedConfig = JSON.parse(configContent);
+    config = parsedConfig;
   } catch (error) {
     console.warn(`No config.json found for ${templateName}`);
   }
@@ -68,13 +88,29 @@ export async function parseTemplate(
     // Extract description (first paragraph after title)
     const descMatch = readmeContent.match(/^# .+\n\n(.+)/m);
     if (descMatch) {
-      description = descMatch[1].trim();
+      let desc = descMatch[1].trim();
+      
+      // Replace placeholders if we have defaults
+      if (Object.keys(defaults).length > 0) {
+        Object.entries(defaults).forEach(([key, value]) => {
+          desc = desc.replace(new RegExp(`{{${key}}}`, 'g'), value);
+        });
+      }
+      
+      description = desc;
     }
 
     // Extract target audience
     const targetMatch = readmeContent.match(/### Target Audience\n\n(.+)/m);
     if (targetMatch) {
-      targetAudience = targetMatch[1].trim();
+      let target = targetMatch[1].trim();
+      // Replace placeholders in target audience
+      if (Object.keys(defaults).length > 0) {
+        Object.entries(defaults).forEach(([key, value]) => {
+          target = target.replace(new RegExp(`{{${key}}}`, 'g'), value);
+        });
+      }
+      targetAudience = target;
     }
 
     // Extract features (bulleted list)

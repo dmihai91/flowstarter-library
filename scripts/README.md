@@ -1,6 +1,6 @@
-# Template Thumbnail Scripts
+# Automation Scripts
 
-Scripts for managing template thumbnails and previews.
+Build automation, thumbnail generation, and deployment scripts for the Flowstarter Library.
 
 ## Quick Start
 
@@ -22,9 +22,42 @@ This single command will:
 
 **Note:** These scripts use Node.js (not Bun) for Playwright compatibility.
 
-## Scripts
+## Available Scripts
 
-### `update-thumbnails.js` (NEW!)
+### Build & Development
+
+#### `build-all-templates.js`
+Builds all templates in the repository sequentially.
+
+```bash
+node scripts/build-all-templates.js
+```
+
+**What it does:**
+- Iterates through all template directories
+- Runs `bun install` and `bun build` for each
+- Logs build status and errors
+- Useful for CI/CD pipelines
+
+#### `dev.sh` / `dev.ps1`
+Starts development environment with all services.
+
+```bash
+# Linux/Mac
+./scripts/dev.sh
+
+# Windows
+.\scripts\dev.ps1
+```
+
+**What it does:**
+- Starts MCP server (port 3100)
+- Starts template showcase (port 5173)
+- Runs all services in parallel
+
+### Thumbnail Generation
+
+#### `update-thumbnails.js` (Recommended)
 
 **Automated end-to-end thumbnail update**
 

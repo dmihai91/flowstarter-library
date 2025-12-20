@@ -12,12 +12,24 @@ import { verifyAuth, checkUserPermissions, AuthContext } from './utils/auth.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Templates directory is one level up from the server directory
-const TEMPLATES_DIR = path.resolve(__dirname, '../../');
+// Templates directory is in ../templates relative to the server directory
+const TEMPLATES_DIR = path.resolve(__dirname, '../../templates');
 
 // Helper function to verify auth for each tool call
 async function verifyToolAuth(args: any, toolName: string): Promise<{ success: true; authContext: AuthContext } | { success: false; error: any }> {
-  // Authentication is ALWAYS required
+  // Skip authentication if disabled
+  if (process.env.DISABLE_AUTH === 'true') {
+    return {
+      success: true,
+      authContext: {
+        userId: 'dev-user',
+        sessionId: 'dev-session',
+        isAuthenticated: true,
+        user: { id: 'dev-user', email: 'dev@local.test' }
+      }
+    };
+  }
+
   // Extract session token from request metadata or arguments
   const sessionToken = (args as any)?._sessionToken;
 

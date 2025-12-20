@@ -1,7 +1,8 @@
-# Use Bun as base image
+# Flowstarter Library - Docker Image
+# Contains MCP server, template showcase, and all website templates
+
 FROM oven/bun:1-alpine
 
-# Set working directory
 WORKDIR /app
 
 # Copy package files from flowstarter-mcp-server directory
@@ -18,28 +19,23 @@ COPY flowstarter-mcp-server/src ./src
 # Build TypeScript
 RUN bun run build
 
-# Build showcase app
+# Build React + Vite showcase app
 WORKDIR /showcase
-COPY templates-showcase/package*.json ./
-COPY templates-showcase/bun.lockb* ./
+COPY templates-showcase/package.json ./
 RUN bun install
 COPY templates-showcase/ ./
 RUN bun run build
 
-# Back to app directory
+# Copy built showcase app to public directory
 WORKDIR /app
-
-# Copy built showcase to public directory  
-RUN mkdir -p public && cp -r /showcase/dist/client/* public/
+RUN mkdir -p public
+RUN cp -r /showcase/dist/* public/
 
 # Remove dev dependencies and source files to reduce image size
 RUN bun install --production && rm -rf src tsconfig.json
 
-# Copy templates from repository root (build context)
-# The MCP server expects templates in the parent directory
-COPY local-business-pro ../local-business-pro
-COPY personal-brand-pro ../personal-brand-pro
-COPY saas-product-pro ../saas-product-pro
+# Copy templates directory from repository root
+COPY templates ../templates
 
 # Set environment variables (override these at runtime)
 ENV NODE_ENV=production

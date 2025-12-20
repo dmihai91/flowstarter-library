@@ -1,10 +1,26 @@
 {
+  "name": "flowstarter-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template library for the Flowstarter AI-powered website builder",
+  "workspaces": [
+    "templates/*",
+    "flowstarter-mcp-server",
+    "templates-showcase"
+  ],
   "scripts": {
+    "rebuild": "powershell -ExecutionPolicy Bypass -File scripts/rebuild-docker.ps1",
     "thumbnails:generate": "node scripts/generate-template-thumbnails.js",
     "thumbnails:update": "node scripts/update-thumbnails.js",
+    "build:templates": "node scripts/build-all-templates.js",
+    "build:mcp": "cd flowstarter-mcp-server && bun run build",
+    "build:showcase": "cd templates-showcase && bun run build",
     "docker:build": "docker-compose build",
     "docker:up": "docker-compose up -d",
-    "docker:restart": "docker-compose restart"
+    "docker:down": "docker-compose down",
+    "docker:restart": "docker-compose restart",
+    "dev:win": "powershell -ExecutionPolicy Bypass -File scripts/dev.ps1",
+    "dev:mac": "bash scripts/dev.sh"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.0",

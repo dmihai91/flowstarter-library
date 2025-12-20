@@ -78,10 +78,9 @@ export async function verifyAuth(sessionToken: string | undefined): Promise<Auth
 
 /**
  * Check if authentication is required based on environment
- * Authentication is now ALWAYS required
  */
 export function isAuthRequired(): boolean {
-  return true;
+  return process.env.DISABLE_AUTH !== 'true';
 }
 
 /**
