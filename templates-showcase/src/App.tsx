@@ -252,7 +252,8 @@ function AppContent() {
       });
 
       const text = await response.text();
-      const lines = text.split("\n");
+      console.log('Raw response:', text);
+      const lines = text.split(/\r?\n/);
       let jsonData = "";
       for (const line of lines) {
         if (line.startsWith("data: ")) {
@@ -261,6 +262,7 @@ function AppContent() {
         }
       }
 
+      console.log('Parsed jsonData:', jsonData);
       if (!jsonData) throw new Error("No data found");
       const result = JSON.parse(jsonData);
       if (result.error) throw new Error(result.error.message);

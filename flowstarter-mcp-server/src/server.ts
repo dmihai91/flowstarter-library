@@ -7,12 +7,14 @@ import { listTemplates } from './tools/list.js';
 import { getTemplateDetails, GetTemplateDetailsSchema } from './tools/details.js';
 import { scaffoldTemplate, ScaffoldTemplateSchema } from './tools/scaffold.js';
 import { searchTemplates, SearchTemplatesSchema } from './tools/search.js';
+import { cloneTemplate, CloneTemplateSchema } from './tools/clone.js';
+import { getProjectDetails, GetProjectSchema, getUserProjects, GetUserProjectsSchema } from './tools/project.js';
 import { verifyAuth, checkUserPermissions, AuthContext } from './utils/auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Templates directory is in ../templates relative to the server directory
+// Templates directory is in ../../templates relative to the build directory
 const TEMPLATES_DIR = path.resolve(__dirname, '../../templates');
 
 // Helper function to verify auth for each tool call
@@ -120,8 +122,8 @@ export async function createMcpServer(): Promise<{ server: McpServer; fetcher: T
   server.tool(
     'list_templates',
     'List all available Flowstarter templates with metadata',
-    { _sessionToken: z.string().optional() },
-    async (args) => {
+    { _sessionToken: z.string().optional() } as any,
+    async (args: any) => {
       const authResult = await verifyToolAuth(args, 'list_templates');
       if (!authResult.success) return authResult.error;
 
@@ -142,8 +144,8 @@ export async function createMcpServer(): Promise<{ server: McpServer; fetcher: T
     {
       slug: z.string().describe('The template slug (e.g., local-business-pro)'),
       _sessionToken: z.string().optional()
-    },
-    async (args) => {
+    } as any,
+    async (args: any) => {
       const authResult = await verifyToolAuth(args, 'get_template_details');
       if (!authResult.success) return authResult.error;
 
@@ -165,8 +167,8 @@ export async function createMcpServer(): Promise<{ server: McpServer; fetcher: T
     {
       slug: z.string().describe('The template slug to scaffold (e.g., local-business-pro)'),
       _sessionToken: z.string().optional()
-    },
-    async (args) => {
+    } as any,
+    async (args: any) => {
       const authResult = await verifyToolAuth(args, 'scaffold_template');
       if (!authResult.success) return authResult.error;
 
@@ -188,13 +190,85 @@ export async function createMcpServer(): Promise<{ server: McpServer; fetcher: T
     {
       query: z.string().describe('Search query to match against template names, descriptions, and use cases'),
       _sessionToken: z.string().optional()
-    },
-    async (args) => {
+    } as any,
+    async (args: any) => {
       const authResult = await verifyToolAuth(args, 'search_templates');
       if (!authResult.success) return authResult.error;
 
       const validated = SearchTemplatesSchema.parse(args);
       const result = await searchTemplates(validated, fetcher);
+      return {
+        content: [{
+          type: 'text',
+          text: JSON.stringify(result, null, 2),
+        }],
+      };
+    }
+  );
+
+  // clone_template tool
+  server.tool(
+    'clone_template',
+    'Clone a template with customizations and prepare it for the coding agent',
+    {
+      slug: z.string().describe('The template slug to clone (e.g., local-business-pro)'),
+      projectName: z.string().describe('Name for the new project'),
+      projectDescription: z.string().optional().describe('Optional description for the project'),
+      customizations: z.record(z.unknown()).optional().describe('Optional customization parameters'),
+      _sessionToken: z.string().optional()
+    } as any,
+    async (args: any) => {
+      const authResult = await verifyToolAuth(args, 'clone_template');
+      if (!authResult.success) return authResult.error;
+
+      const validated = CloneTemplateSchema.parse(args);
+      const result = await cloneTemplate(validated, fetcher, TEMPLATES_DIR);
+      return {
+        content: [{
+          type: 'text',
+          text: JSON.stringify(result, null, 2),
+        }],
+      };
+    }
+  );
+
+  // get_project tool
+  server.tool(
+    'get_project',
+    'Get detailed information about a specific project from Supabase',
+    {
+      projectId: z.string().describe('The unique ID of the project to retrieve'),
+      _sessionToken: z.string().optional()
+    } as any,
+    async (args: any) => {
+      const authResult = await verifyToolAuth(args, 'get_project');
+      if (!authResult.success) return authResult.error;
+
+      const validated = GetProjectSchema.parse(args);
+      const result = await getProjectDetails(validated);
+      return {
+        content: [{
+          type: 'text',
+          text: JSON.stringify(result, null, 2),
+        }],
+      };
+    }
+  );
+
+  // get_user_projects tool
+  server.tool(
+    'get_user_projects',
+    'Get all projects for a specific user',
+    {
+      userId: z.string().describe('The user ID to retrieve projects for'),
+      _sessionToken: z.string().optional()
+    } as any,
+    async (args: any) => {
+      const authResult = await verifyToolAuth(args, 'get_user_projects');
+      if (!authResult.success) return authResult.error;
+
+      const validated = GetUserProjectsSchema.parse(args);
+      const result = await getUserProjects(validated);
       return {
         content: [{
           type: 'text',

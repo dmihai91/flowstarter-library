@@ -52,22 +52,76 @@ All templates include:
 
 ## 🚀 Quick Start
 
-Each template can be used independently:
+### Prerequisites
+
+This project uses **Bun** as the package manager and runtime:
+
+```bash
+# Install Bun (if not already installed)
+powershell -c "irm bun.sh/install.ps1 | iex"
+```
+
+### Development Server
+
+The repository has **two separate development servers**:
+
+1. **Showcase** - Visual preview interface for browsing templates (http://localhost:5173)
+2. **MCP Server** - API server for Flowstarter platform integration (stdio mode)
+
+**For Template Development (Most Common)**
+
+```bash
+# Install dependencies
+bun install
+
+# Start showcase dev server
+bun run dev:showcase
+# Opens at http://localhost:5173
+```
+
+**For Platform Integration Development**
+
+```bash
+# In another terminal: Start MCP server
+bun run dev:mcp
+# Runs in stdio mode (watch mode)
+```
+
+**Option 2: Run Individual Templates**
+
+Each template can be developed independently:
 
 ```bash
 # Navigate to a template
-cd local-business-pro
-# or cd personal-brand-pro
-# or cd saas-product-pro
+cd templates/local-business-pro
+# or cd templates/personal-brand-pro
+# or cd templates/saas-product-pro
 
 # Install dependencies
 bun install
 
-# Start development server
+# Start development server (must be in start/ directory)
+cd start
 bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view your site.
+
+### Docker Deployment
+
+For production-like environment:
+
+```bash
+# Build and start all services
+bun run docker:dev
+
+# Or rebuild from scratch
+bun run docker:dev:rebuild
+```
+
+Services will be available at:
+- MCP Server: http://localhost:3001
+- Showcase: http://localhost:3001 (static)
 
 ## 📝 Customization
 

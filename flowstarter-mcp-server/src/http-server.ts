@@ -37,6 +37,48 @@ export async function startHttpServer(server: McpServer) {
     }
   });
 
+  // Create transport once (stateless mode - no session management)
+  const transport = new StreamableHTTPServerTransport({
+    sessionIdGenerator: undefined, // Stateless mode
+  });
+
+  // Connect server to transport
+  await server.connect(transport);
+
+  // MCP endpoint with Streamable HTTP transport - MUST come before static files
+  app.post('/mcp', async (req, res) => {
+    console.error(`[HTTP] Incoming POST request from ${req.ip}`);
+
+    try {
+      // Handle the HTTP request with the transport
+      await transport.handleRequest(req, res);
+    } catch (error) {
+      console.error('[HTTP] Error handling MCP request:', error);
+      if (!res.headersSent) {
+        res.status(500).json({
+          error: 'Internal server error',
+          message: error instanceof Error ? error.message : 'Unknown error'
+        });
+      }
+    }
+  });
+
+  // Also handle GET requests (for SSE)
+  app.get('/mcp', async (req, res) => {
+    console.error(`[HTTP] Incoming GET request from ${req.ip}`);
+    try {
+      await transport.handleRequest(req, res);
+    } catch (error) {
+      console.error('[HTTP] Error handling MCP GET request:', error);
+      if (!res.headersSent) {
+        res.status(500).json({
+          error: 'Internal server error',
+          message: error instanceof Error ? error.message : 'Unknown error'
+        });
+      }
+    }
+  });
+
   // Serve static files from public directory (showcase app)
   const publicDir = path.join(__dirname, '../public');
   console.error(`[HTTP] Checking for public directory at: ${publicDir}`);
@@ -88,6 +130,9 @@ export async function startHttpServer(server: McpServer) {
     const { slug } = req.params;
     const theme = req.query.theme as string;
     
+    console.error(`[HTTP] Preview request: slug=${slug}, theme=${theme}`);
+    console.error(`[HTTP] TEMPLATES_DIR: ${TEMPLATES_DIR}`);
+    
     let filename = 'preview.png';
     if (theme === 'light') {
       filename = 'preview-light.png';
@@ -96,15 +141,21 @@ export async function startHttpServer(server: McpServer) {
     }
 
     let imagePath = path.join(TEMPLATES_DIR, slug, filename);
+    console.error(`[HTTP] Checking path: ${imagePath}`);
+    console.error(`[HTTP] Path exists: ${fs.existsSync(imagePath)}`);
     
     if (!fs.existsSync(imagePath)) {
        // Fallback
        imagePath = path.join(TEMPLATES_DIR, slug, 'preview.png');
+       console.error(`[HTTP] Fallback path: ${imagePath}`);
+       console.error(`[HTTP] Fallback exists: ${fs.existsSync(imagePath)}`);
     }
     
     if (fs.existsSync(imagePath)) {
+      console.error(`[HTTP] Sending file: ${imagePath}`);
       res.sendFile(imagePath);
     } else {
+      console.error(`[HTTP] File not found: ${imagePath}`);
       res.status(404).json({ error: 'Preview not found' });
     }
   });
@@ -159,6 +210,10 @@ export async function startHttpServer(server: McpServer) {
     html = html.replace(/(\/assets\/)/g, `/api/templates/${slug}/assets/`);
     html = html.replace(/\/manifest\.js/g, `/api/templates/${slug}/manifest.js`);
     
+    // Inject basepath for TanStack Router to work correctly in iframe
+    const basepathScript = `<script>window.__BASEPATH__ = '';</script>`;
+    html = html.replace('<head>', `<head>${basepathScript}`);
+    
     res.setHeader('Content-Type', 'text/html');
     res.send(html);
   });
@@ -167,7 +222,7 @@ export async function startHttpServer(server: McpServer) {
   app.use('/api/templates/:slug', (req, res, next) => {
     const { slug } = req.params;
     
-    // Skip if it's the /live endpoint
+    // Skip if it's a specific endpoint
     if (req.path.endsWith('/live') || req.path.endsWith('/thumbnail') || req.path.endsWith('/preview')) {
       return next();
     }
@@ -176,63 +231,90 @@ export async function startHttpServer(server: McpServer) {
     const assetsDir = path.join(templateDir, '.vinxi/build/client');
     
     if (fs.existsSync(assetsDir)) {
-      // Remove the /api/templates/:slug prefix to get the file path
-      const filePath = req.path.replace(`/api/templates/${slug}`, '');
-      const fullPath = path.join(assetsDir, filePath || 'index.html');
+      // req.path already has the base route removed by Express
+      // e.g., for '/api/templates/slug/assets/file.js', req.path will be '/assets/file.js'
+      const filePath = req.path.startsWith('/') ? req.path : '/' + req.path;
+      const fullPath = path.join(assetsDir, filePath);
       
       if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
         res.sendFile(fullPath);
       } else {
-        res.status(404).send('Asset not found');
+        res.status(404).send(`Asset not found: ${filePath}`);
       }
     } else {
       res.status(404).send('Template not built');
     }
   });
 
-  // Create transport once (stateless mode - no session management)
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: undefined, // Stateless mode
-  });
-
-  // Connect server to transport
-  await server.connect(transport);
-
-  // MCP endpoint with Streamable HTTP transport
-  app.post('/mcp', async (req, res) => {
-    console.error(`[HTTP] Incoming request from ${req.ip}`);
-
-    try {
-      // Handle the HTTP request with the transport
-      await transport.handleRequest(req, res);
-    } catch (error) {
-      console.error('[HTTP] Error handling MCP request:', error);
-      if (!res.headersSent) {
-        res.status(500).json({
-          error: 'Internal server error',
-          message: error instanceof Error ? error.message : 'Unknown error'
-        });
-      }
+  // Direct template preview routes
+  // This allows templates to work with their client-side routing from root
+  app.get('/:slug', (req, res, next) => {
+    const { slug } = req.params;
+    const templateDir = path.join(TEMPLATES_DIR, slug);
+    const assetsDir = path.join(templateDir, '.vinxi/build/client');
+    
+    // Check if this is actually a template directory
+    if (!fs.existsSync(templateDir) || !fs.statSync(templateDir).isDirectory()) {
+      return next(); // Not a template, continue to showcase app
+    }
+    
+    // Serve index.html for the template with rewritten asset paths
+    const indexPath = path.join(assetsDir, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      let html = fs.readFileSync(indexPath, 'utf-8');
+      // Rewrite asset paths to include template slug
+      html = html.replace(/src="\/assets\//g, `src="/${slug}/assets/`);
+      html = html.replace(/href="\/assets\//g, `href="/${slug}/assets/`);
+      html = html.replace(/src="\/manifest\.js"/g, `src="/${slug}/manifest.js"`);
+      // Inject basepath for TanStack Router
+      const basepathScript = `<script>window.__BASEPATH__ = '/${slug}';</script>`;
+      html = html.replace('<head>', `<head>${basepathScript}`);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } else {
+      next();
     }
   });
 
-  // Also handle GET requests (for SSE)
-  app.get('/mcp', async (req, res) => {
-    console.error(`[HTTP] Incoming GET request from ${req.ip}`);
-    try {
-      await transport.handleRequest(req, res);
-    } catch (error) {
-      console.error('[HTTP] Error handling MCP GET request:', error);
-      if (!res.headersSent) {
-        res.status(500).json({
-          error: 'Internal server error',
-          message: error instanceof Error ? error.message : 'Unknown error'
-        });
+  app.get('/:slug/*', (req, res, next) => {
+    const { slug } = req.params;
+    const templateDir = path.join(TEMPLATES_DIR, slug);
+    const assetsDir = path.join(templateDir, '.vinxi/build/client');
+    
+    // Check if this is actually a template directory
+    if (!fs.existsSync(templateDir) || !fs.statSync(templateDir).isDirectory()) {
+      return next(); // Not a template, continue to showcase app
+    }
+    
+    // For any route under /{slug}, try to serve assets
+    const requestPath = (req.params as any)[0] || '';
+    
+    if (requestPath) {
+      // Serve specific asset
+      const assetPath = path.join(assetsDir, requestPath);
+      if (fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
+        return res.sendFile(assetPath);
       }
     }
+    
+    // Serve index.html for the template with rewritten asset paths
+    const indexPath = path.join(assetsDir, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      let html = fs.readFileSync(indexPath, 'utf-8');
+      // Rewrite asset paths to include template slug
+      html = html.replace(/src="\/assets\//g, `src="/${slug}/assets/`);
+      html = html.replace(/href="\/assets\//g, `href="/${slug}/assets/`);
+      html = html.replace(/src="\/manifest\.js"/g, `src="/${slug}/manifest.js"`);
+      // Add base tag for client-side routing to work correctly
+      html = html.replace('<head>', `<head><base href="/${slug}/">`);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } else {
+      next();
+    }
   });
-
-  // SPA fallback - serve index.html for all other routes
+  
+  // SPA fallback
   app.get('*', (req, res) => {
     // Skip API routes
     if (req.path.startsWith('/api/') || req.path === '/mcp' || req.path === '/health') {

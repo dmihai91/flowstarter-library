@@ -11,13 +11,13 @@
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.141.6",
+    "@tanstack/react-router": "^1.141.8",
     "@tanstack/start": "^1.120.20",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "vinxi": "^0.5.3",
-    "lucide-react": "^0.468.0",
-    "framer-motion": "^12.23.26"
+    "vinxi": "^0.5.3"
   },
   "devDependencies": {
     "@tanstack/router-plugin": "^1.141.7",

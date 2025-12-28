@@ -4145,8 +4145,8 @@ async function errorHandler(error, event) {
   // H3 will handle fallback
 }
 
-const appConfig = {"name":"vinxi","routers":[{"name":"public","type":"static","dir":"./public","base":"/","root":"C:\\Users\\popes\\Projects\\flowstarter-templates\\templates\\local-business-pro\\start","order":0,"outDir":"C:/Users/popes/Projects/flowstarter-templates/templates/local-business-pro/start/.vinxi/build/public"},{"name":"client","type":"spa","handler":"index.html","target":"browser","base":"/","root":"C:\\Users\\popes\\Projects\\flowstarter-templates\\templates\\local-business-pro\\start","outDir":"C:/Users/popes/Projects/flowstarter-templates/templates/local-business-pro/start/.vinxi/build/client","order":1}],"server":{},"root":"C:\\Users\\popes\\Projects\\flowstarter-templates\\templates\\local-business-pro\\start"};
-					const buildManifest = {"client":{"index.html":{"file":"assets/index-CnYmhwiT.js","name":"index","src":"index.html","isEntry":true,"css":["assets/index-D34MEHoH.css"]}}};
+const appConfig = {"name":"vinxi","routers":[{"name":"public","type":"static","dir":"./public","base":"/","root":"D:\\Projects\\flowstarter-library\\templates\\local-business-pro\\start","order":0,"outDir":"D:/Projects/flowstarter-library/templates/local-business-pro/start/.vinxi/build/public"},{"name":"client","type":"spa","handler":"index.html","target":"browser","base":"/","root":"D:\\Projects\\flowstarter-library\\templates\\local-business-pro\\start","outDir":"D:/Projects/flowstarter-library/templates/local-business-pro/start/.vinxi/build/client","order":1}],"server":{},"root":"D:\\Projects\\flowstarter-library\\templates\\local-business-pro\\start"};
+					const buildManifest = {"client":{"index.html":{"file":"assets/index-BqFx8ijI.js","name":"index","src":"index.html","isEntry":true,"css":["assets/index-CBmC_3r_.css"]}}};
 
 					const routeManifest = {};
 
@@ -4509,38 +4509,38 @@ app
 const assets = {
   "/index.html": {
     "type": "text/html; charset=utf-8",
-    "etag": "\"1c6-/1XO+vF76/WHgJKmUHOPu90Vd8k\"",
-    "mtime": "2025-12-20T12:06:52.268Z",
+    "etag": "\"1c6-lCxnG7BWRqxpwIocBQr8kv9lWzA\"",
+    "mtime": "2025-12-21T00:18:02.474Z",
     "size": 454,
     "path": "../public/index.html"
   },
   "/manifest.js": {
     "type": "text/javascript; charset=utf-8",
     "etag": "\"14-/P7Kcp6uJ/X7OiBgMvjkwMW6ViY\"",
-    "mtime": "2025-12-20T12:06:52.268Z",
+    "mtime": "2025-12-21T00:18:02.474Z",
     "size": 20,
     "path": "../public/manifest.js"
   },
   "/.vite/manifest.json": {
     "type": "application/json",
-    "etag": "\"b9-Oqu+nLRZ61k8sTgHu2UUIB9MkzE\"",
-    "mtime": "2025-12-20T12:06:52.271Z",
+    "etag": "\"b9-VJSUExZ1mWyEcwFDI0ZS5Ud0W1o\"",
+    "mtime": "2025-12-21T00:18:02.476Z",
     "size": 185,
     "path": "../public/.vite/manifest.json"
   },
-  "/assets/index-CnYmhwiT.js": {
+  "/assets/index-BqFx8ijI.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"6f996-8CMfJI5ma6HZDZPhxCHUctKs+go\"",
-    "mtime": "2025-12-20T12:06:52.273Z",
-    "size": 457110,
-    "path": "../public/assets/index-CnYmhwiT.js"
+    "etag": "\"70199-BObZ7MeomnGN22TDzNUHACKRfw8\"",
+    "mtime": "2025-12-21T00:18:02.476Z",
+    "size": 459161,
+    "path": "../public/assets/index-BqFx8ijI.js"
   },
-  "/assets/index-D34MEHoH.css": {
+  "/assets/index-CBmC_3r_.css": {
     "type": "text/css; charset=utf-8",
-    "etag": "\"946b-xkGM/h1UJ+tPmq/9ByB7E9Cg1fA\"",
-    "mtime": "2025-12-20T12:06:52.272Z",
-    "size": 37995,
-    "path": "../public/assets/index-D34MEHoH.css"
+    "etag": "\"9c2b-A1rABnrJX6XZxvbrwxAX2lVPXCU\"",
+    "mtime": "2025-12-21T00:18:02.476Z",
+    "size": 39979,
+    "path": "../public/assets/index-CBmC_3r_.css"
   }
 };
 
@@ -4567,7 +4567,7 @@ function getAsset (id) {
 
 const METHODS = /* @__PURE__ */ new Set(["HEAD", "GET"]);
 const EncodingMap = { gzip: ".gz", br: ".br" };
-const _qY8229 = eventHandler((event) => {
+const _AX8fdq = eventHandler((event) => {
   if (event.method && !METHODS.has(event.method)) {
     return;
   }
@@ -4631,13 +4631,13 @@ const _qY8229 = eventHandler((event) => {
   return readAsset(id);
 });
 
-const html = "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>{{PROJECT_NAME}}</title>\r\n    <script type=\"module\" crossorigin src=\"/assets/index-CnYmhwiT.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D34MEHoH.css\">\n    <script src=\"/manifest.js\"></script>\n  </head>\r\n  <body>\r\n    <div id=\"root\"></div>\r\r\n  </body>\r\n</html>\r\n";
+const html = "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>{{PROJECT_NAME}}</title>\r\n    <script type=\"module\" crossorigin src=\"/assets/index-BqFx8ijI.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-CBmC_3r_.css\">\n    <script src=\"/manifest.js\"></script>\n  </head>\r\n  <body>\r\n    <div id=\"root\"></div>\r\r\n  </body>\r\n</html>\r\n";
 							const _NExIIH = eventHandler$1(event => {
 								return html
 							});
 
 const handlers = [
-  { route: '', handler: _qY8229, lazy: false, middleware: true, method: undefined },
+  { route: '', handler: _AX8fdq, lazy: false, middleware: true, method: undefined },
   { route: '/', handler: _NExIIH, lazy: false, middleware: true, method: undefined }
 ];
 

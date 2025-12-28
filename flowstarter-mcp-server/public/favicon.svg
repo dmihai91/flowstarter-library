@@ -6,10 +6,11 @@
     </linearGradient>
   </defs>
   <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
-  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 12l8-5 8 5"/>
-    <path d="M8 16l8 5 8-5"/>
-    <path d="M8 20l8 5 8-5"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Code2 icon -->
+    <path d="M12 10L8 16L12 22"/>
+    <path d="M20 10L24 16L20 22"/>
+    <path d="M17 8L15 24"/>
   </g>
 </svg>
 

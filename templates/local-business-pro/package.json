@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@tanstack/router-plugin": "^1.141.7",
+    "@tanstack/start-config": "^1.120.20",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2",

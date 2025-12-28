@@ -4,26 +4,30 @@
   "private": true,
   "description": "Template library for the Flowstarter AI-powered website builder",
   "workspaces": [
-    "templates/*",
     "flowstarter-mcp-server",
     "templates-showcase"
   ],
   "scripts": {
+    "dev": "node scripts/dev-concurrent.mjs",
+    "dev:mcp": "cd flowstarter-mcp-server && bun run dev",
+    "dev:showcase": "cd templates-showcase && bun run dev",
+    "docker:dev": "bash scripts/docker-dev.sh",
+    "docker:dev:rebuild": "bash scripts/docker-dev.sh --rebuild",
     "rebuild": "powershell -ExecutionPolicy Bypass -File scripts/rebuild-docker.ps1",
     "thumbnails:generate": "node scripts/generate-template-thumbnails.js",
+    "thumbnails:theme": "node scripts/generate-theme-thumbnails.mjs",
     "thumbnails:update": "node scripts/update-thumbnails.js",
-    "build:templates": "node scripts/build-all-templates.js",
+    "build:templates": "node scripts/build-all-templates.mjs",
     "build:mcp": "cd flowstarter-mcp-server && bun run build",
     "build:showcase": "cd templates-showcase && bun run build",
     "docker:build": "docker-compose build",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
-    "docker:restart": "docker-compose restart",
-    "dev:win": "powershell -ExecutionPolicy Bypass -File scripts/dev.ps1",
-    "dev:mac": "bash scripts/dev.sh"
+    "docker:restart": "docker-compose restart"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.0",
+    "@supabase/supabase-js": "^2.89.0",
     "playwright": "^1.57.0"
   },
   "note": "Thumbnail scripts use Node.js for Playwright compatibility. All other code uses Bun.",
