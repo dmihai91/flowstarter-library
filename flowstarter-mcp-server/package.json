@@ -42,6 +42,6 @@
     "@types/node": "^20.17.10",
     "@vitest/ui": "^4.0.15",
     "typescript": "^5.7.2",
-    "vitest": "^4.0.15"
+    "vitest": "^4.1.0"
   }
 }
